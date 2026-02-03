@@ -7,7 +7,7 @@ Feature: vehicle Registration flow
     And clicks on continue
     Then user is successfully logged in
 
-    @smoke
+    @smoke1
   Scenario: Vehicle registration end to end flow
     Given user is on VRMS to register a new vehicle
     When user enter all vehicle information

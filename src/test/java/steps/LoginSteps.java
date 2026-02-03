@@ -16,10 +16,13 @@ public class LoginSteps extends CommonMethods {
 
     @Given("User navigate to VRSMS public portal")
     public void user_navigate_to_vrsms_public_portal() {
+        StartBrowser();
+        /*
         driver = new ChromeDriver();
         driver.get("https://drivers-licences-public-portal-uat.verxid.site/");
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        */
     }
     @When("user enter valid email and password")
     public void user_enter_valid_email_and_password() {

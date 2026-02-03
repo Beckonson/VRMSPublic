@@ -10,7 +10,7 @@ import org.junit.runner.RunWith;
         glue = "steps",
         dryRun = false,
         //dryRun = true,
-        tags = "@smoke",
+        tags = "@smoke1",
         plugin = {"pretty"}
 )
 

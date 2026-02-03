@@ -4,6 +4,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import utils.CommonMethods;
 
 public class VhclRegSteps extends CommonMethods {
@@ -22,7 +23,7 @@ public class VhclRegSteps extends CommonMethods {
         driver.findElement(By.xpath("//span[normalize-space()='Confirm']")).click();
         //Select select = new Select(StateList);
         //select.selectByVisibleText("Edo");
-        // verifying selected state
+        //verifying selected state
         //String selected = select.getFirstSelectedOption().getText();
         //System.out.println(selected);
 
