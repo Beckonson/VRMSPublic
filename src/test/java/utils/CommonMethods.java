@@ -45,9 +45,11 @@ public class CommonMethods {
 
     public void CloseBrowser() {
         if(driver!= null) {
-            driver.quit();
+            //driver.quit();
         }
     }
+
+
 
     public void sendText(String text, WebElement element){
         element.clear();

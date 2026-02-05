@@ -10,8 +10,8 @@ import org.junit.runner.RunWith;
         glue = "steps",
         dryRun = false,
         //dryRun = true,
-        tags = "@smoke1",
-        plugin = {"pretty"}
+        tags = "@smoke3",
+        plugin = {"pretty","html:target/cucumber.html",}
 )
 
 public class RunnerClass {
