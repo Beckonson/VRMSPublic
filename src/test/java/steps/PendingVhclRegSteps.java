@@ -21,13 +21,14 @@ public class PendingVhclRegSteps extends CommonMethods {
     }
     @When("user clicks on complete registration")
     public void user_clicks_on_complete_registration() {
-        //getwait();
+        // getting vehicle information locators
+        getwait();
         //driver.findElement(By.xpath("//label[normalize-space()='Vehicle Identification Number (VIN)']"));
         //getwait();
         //VINs.sendKeys("VRS-260119-144174");
         //driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
         //driver.findElement(By.xpath("//span[normalize-space()='private']")).click();
-        System.out.println("pass2");
+        System.out.println("pass3");
     }
     @When("user enter  vehicle information")
     public void user_enter_vehicle_information() {
