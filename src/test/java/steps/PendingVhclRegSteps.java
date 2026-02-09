@@ -16,17 +16,28 @@ public class PendingVhclRegSteps extends CommonMethods {
         System.out.println(MyVehicle);
         vehicle.click();
 
-        driver.findElement(By.xpath("//span[normalize-space()='Pending']")).click();
-        driver.findElement(By.xpath("//tr[1]/td[6]/button")).click();
+        WebElement RegPending = driver.findElement(By.xpath("//span[normalize-space()='Pending']"));
+        click(RegPending);
+        WebElement ComplButton = driver.findElement(By.xpath("//tr[1]/td[6]/button"));
+        click(ComplButton);
     }
     @When("user clicks on complete registration")
     public void user_clicks_on_complete_registration() {
         WebElement VINno = driver.findElement(By.name("vehicleIdentificationNumber"));
-        VINno.click();
-        VINno.sendKeys("VRS-260119-144174");
-        WebElement VehclCat = driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']"));
-        VehclCat.click();
-        driver.findElement(By.xpath("//span[normalize-space()='private']")).click();
+        click(VINno);
+        sendText("VRS-260119-144174",VINno);
+
+        driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
+
+        //selectFromDropDown("private",VehclCat);
+
+       //WebElement selVehl = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
+        //selectFromDropDown(selVehl,"private");
+
+
+
+        //WebElement SelVehiclTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
+        //SelVehiclTyp.click();
 
         //driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Type']")).click();
         //driver.findElement(By.xpath("//span[normalize-space()='motorcycle']")).click();
@@ -46,7 +57,7 @@ public class PendingVhclRegSteps extends CommonMethods {
         //VINs.sendKeys("VRS-260119-144174");
         //driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
         //driver.findElement(By.xpath("//span[normalize-space()='private']")).click();
-        System.out.println("pass2");
+        //System.out.println("pass2");
     }
     @When("user enter  vehicle information")
     public void user_enter_vehicle_information() {

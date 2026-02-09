@@ -45,8 +45,9 @@ public class CommonMethods {
 
     public void CloseBrowser() {
         if(driver!= null) {
-            //driver.quit();
+            driver.quit();
         }
+
     }
 
 
