@@ -30,6 +30,6 @@ public class Hooks extends CommonMethods {
          */
 
 
-        CloseBrowser();
+        //CloseBrowser();
     }
 }

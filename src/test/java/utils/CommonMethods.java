@@ -88,6 +88,11 @@ public class CommonMethods {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         return js;
     }
+    public void scrollToElement(WebElement element){
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+    }
+
 
     public void jsClick(WebElement element){
         getJSExecutor().executeScript("arguments[0].click();", element);

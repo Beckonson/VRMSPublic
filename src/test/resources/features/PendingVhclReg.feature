@@ -10,5 +10,5 @@ Feature: Completing Pending Vehicle Reg Flow
   Scenario: Pending Registration
     Given user has a pending new vehicle registation to complete
     When user clicks on complete registration
-    And user enter  vehicle information
+    And user enter  vehicle information "vin" "vehclCat" "vehclTyp" "vehclUsagTyp" "vehclMake" "vehclModl" "vehclBodyTyp" "vehclTrim" "yrManuf" "vehclCol" "vehclFuelTyp" "vehclTransmTyp" "ChasisNumb" "EnginNumb" "enginSiz" "netwght" "grosnetwght" "maxPassng" "numbCyl"
     And user proceeds to make payment

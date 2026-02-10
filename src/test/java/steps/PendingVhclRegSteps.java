@@ -1,9 +1,11 @@
 package steps;
 
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import utils.CommonMethods;
 
 public class PendingVhclRegSteps extends CommonMethods {
@@ -18,23 +20,29 @@ public class PendingVhclRegSteps extends CommonMethods {
 
         WebElement RegPending = driver.findElement(By.xpath("//span[normalize-space()='Pending']"));
         click(RegPending);
-        WebElement ComplButton = driver.findElement(By.xpath("//tr[1]/td[6]/button"));
-        click(ComplButton);
+
     }
     @When("user clicks on complete registration")
     public void user_clicks_on_complete_registration() {
-        WebElement VINno = driver.findElement(By.name("vehicleIdentificationNumber"));
-        click(VINno);
-        sendText("VRS-260119-144174",VINno);
+        WebElement ComplButton = driver.findElement(By.xpath("//tr[1]/td[6]/button"));
+        click(ComplButton);
+        WebElement vinloc = driver.findElement(By.name("vehicleIdentificationNumber"));
+        click(vinloc);
+        sendText("VRS-260119-144174", vinloc);
 
-        driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
+        //sendText("VRS-260119-144174",VINno);
+        //WebElement VehlCat = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Category')]"));
+        //click(VehlCat);
+        //WebElement selVehl = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
+        //click(selVehl);
 
+        //WebElement VehlTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Type')]"));
+        //click(VehlTyp);
+        //WebElement selTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'motorcycle')]"));
+        //click(selTyp);
+
+        //river.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
         //selectFromDropDown("private",VehclCat);
-
-       //WebElement selVehl = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
-        //selectFromDropDown(selVehl,"private");
-
-
 
         //WebElement SelVehiclTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
         //SelVehiclTyp.click();
@@ -57,15 +65,53 @@ public class PendingVhclRegSteps extends CommonMethods {
         //VINs.sendKeys("VRS-260119-144174");
         //driver.findElement(By.xpath("//span[normalize-space()='Enter Vehicle Category']")).click();
         //driver.findElement(By.xpath("//span[normalize-space()='private']")).click();
-        //System.out.println("pass2");
-    }
-    @When("user enter  vehicle information")
-    public void user_enter_vehicle_information() {
-        System.out.println("pass2");
-    }
-    @When("user proceeds to make payment")
-    public void user_proceeds_to_make_payment() {
 
-        System.out.println("pass2");
     }
+
+    @Then("user enter  vehicle information {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string} {string}")
+    public void user_enter_vehicle_information(String vin, String vehclCat, String vehclTyp, String vehclUsagTyp, String vehclMake, String vehclModl, String vehclBodyTyp, String vehclTrim, String yrManuf, String vehclCol, String fuelTyp, String transmTyp, String ChasisNumb, String EnginNumb, String enginSiz, String netwght, String grosnetwght, String maxPassng, String numbCyl) {
+
+        //WebElement vinloc = driver.findElement(By.name("vehicleIdentificationNumber"));
+        WebElement VehlCatloc = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Category')]"));
+        //click(vinloc);
+        //sendText("VRS-260119-144174", vinloc);
+        click(VehlCatloc);
+        WebElement veklsel = driver.findElement(By.xpath("//span[contains(normalize-space(),'private')]"));
+        click(veklsel);
+        //
+        WebElement typ = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Type')]"));
+        click(typ);
+        WebElement Selvehcl = driver.findElement(By.xpath("//span[contains(normalize-space(),'motorcycle')]"));
+        click(Selvehcl);
+        //
+
+
+        WebElement vehUsTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'Select Vehicle Usage Type')]"));
+        scrollToElement(vehUsTyp);
+        click(vehUsTyp);
+        WebElement selvhUsTyp = driver.findElement(By.xpath("//span[contains(normalize-space(),'commercial')]"));
+        click(selvhUsTyp);
+        //
+        WebElement vehmake = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Make')]"));
+        click(vehmake);
+        WebElement selvehmak = driver.findElement(By.xpath("//span[contains(normalize-space(),'Acura')]"));
+        scrollToElement(selvehmak);
+        click(selvehmak);
+        //
+        WebElement vmodl = driver.findElement(By.xpath("//span[contains(normalize-space(),'Enter Vehicle Model')]"));
+        //scrollToElement(vmodl);
+        click(vmodl);
+        WebElement selVmodln = driver.findElement(By.xpath("//span[contains(normalize-space(),'MDX')]"));
+        scrollToElement(selVmodln);
+        click(selVmodln);
+
+        System.out.println(" passcheck");
+
+    }
+    @Then("user proceeds to make payment")
+    public void user_proceeds_to_make_payment() {
+        System.out.println("pass");
+
+    }
+
 }
