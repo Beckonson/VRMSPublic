@@ -50,8 +50,6 @@ public class CommonMethods {
 
     }
 
-
-
     public void sendText(String text, WebElement element){
         element.clear();
         element.sendKeys(text);
@@ -92,10 +90,33 @@ public class CommonMethods {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView({block:'center'});", element);
     }
+    public void selectFromDropdown(String dropdownText, String optionText) {
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        By dropdownLocator = By.xpath("//span[contains(normalize-space(),'" + dropdownText + "')]");
+        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(dropdownLocator));
+        dropdown.click();
+
+        By optionLocator = By.xpath("//span[normalize-space()='" + optionText + "']");
+        WebElement option = wait.until(ExpectedConditions.elementToBeClickable(optionLocator));
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView(true);", option);
+
+        option.click();
+    }
+
 
 
     public void jsClick(WebElement element){
+
         getJSExecutor().executeScript("arguments[0].click();", element);
+    }
+
+    public void jsScroll(WebElement element){
+
+        getJSExecutor().executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
 
