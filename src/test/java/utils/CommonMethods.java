@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
+import java.util.List;
 
 public class CommonMethods {
     public static WebDriver driver;
@@ -49,7 +50,6 @@ public class CommonMethods {
         }
 
     }
-
     public void sendText(String text, WebElement element){
         element.clear();
         element.sendKeys(text);
@@ -67,6 +67,23 @@ public class CommonMethods {
         Select sel =new Select(dropDown);
         sel.selectByIndex(index);
     }
+    public void selectFromCustomDropdown(By dropdown, By options, String value) {
+        // Open dropdown
+        WebElement drop = getwait().until(ExpectedConditions.elementToBeClickable(dropdown));
+        drop.click();
+
+        // Wait for options
+        List<WebElement> optionList =
+                getwait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(options));
+
+        for (WebElement option : optionList) {
+            if (option.getText().trim().equalsIgnoreCase(value)) {
+                option.click();
+                break;
+            }
+        }
+    }
+
 
     public WebDriverWait getwait(){
         WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
@@ -74,6 +91,7 @@ public class CommonMethods {
     }
 
     public void waitForElementToBeClickAble(WebElement element){
+        //WebElement until = getwait().until(ExpectedConditions.elementToBeClickable(element));
         getwait().until(ExpectedConditions.elementToBeClickable(element));
     }
 
@@ -106,6 +124,7 @@ public class CommonMethods {
 
         option.click();
     }
+
 
 
 

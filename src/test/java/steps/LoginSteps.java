@@ -7,12 +7,15 @@ import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import pages.LoginPage;
 import utils.CommonMethods;
+import utils.ConfigReader;
 
 import java.time.Duration;
 
 public class LoginSteps extends CommonMethods {
     //WebDriver driver;
+
 
     @Given("User navigate to VRSMS public portal")
     public void user_navigate_to_vrsms_public_portal() {
@@ -26,26 +29,46 @@ public class LoginSteps extends CommonMethods {
     }
     @When("user enter valid email and password")
     public void user_enter_valid_email_and_password() {
-        //driver.findElement(By.cssSelector("img[src*='get-started-DgXS-Td2.png']")).click();
-        driver.findElement(By.cssSelector("header.absolute > div.flex > img.hidden")).click();
-        driver.findElement(By.name("email")).sendKeys("christy10ova10@gmail.com");
-        driver.findElement(By.name("password")).sendKeys("@Test123456");
-        System.out.println("pass1");
+        LoginPage login = new LoginPage();
+
+        //WebElement usernamefield = driver.findElement(By.cssSelector("header.absolute > div.flex > img.hidden"));
+        //usernamefield.click();
+        click(login.usernamefield);
+
+        //WebElement email1 = driver.findElement(By.name("email"));
+        //email1.sendKeys("christy10ova10@gmail.com");
+        sendText(ConfigReader.read("email"),login.email1);
+
+        //sendText("christy10ova10@gmail.com", loginPage.email1);
+        //WebElement password1 = driver.findElement(By.name("password"));
+        //password1.sendKeys("@Test123456");
+        //sendText("@Test123456", loginPage.password);
+        sendText(ConfigReader.read("password"), login.password1);
     }
     @When("user checks terms and condition")
     public void user_checks_terms_and_condition() {
+        LoginPage login = new LoginPage();
 
-        driver.findElement(By.name("agreeToTerms")).click();
+        //WebElement terms = driver.findElement(By.name("agreeToTerms"));
+        //terms.click();
+        click(login.terms);
     }
     @When("clicks on continue")
     public void clicks_on_continue() {
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
+        LoginPage login = new LoginPage();
+        //WebElement contbutton = driver.findElement(By.cssSelector("button[type='submit']"));
+        //contbutton.click();
+        click(login.contbutton);
+        
     }
     @Then("user is successfully logged in")
     public void user_is_successfully_logiged_in() {
+        LoginPage login = new LoginPage();
         //Validating login with valid credentials
-        WebElement dashboard =  driver.findElement(By.xpath("//button[normalize-space()='Dashboard']"));
-        Assert.assertTrue(dashboard.isDisplayed());
+        //WebElement dashboard =  driver.findElement(By.xpath("//button[normalize-space()='Dashboard']"));
+        //Assert.assertTrue(dashboard.isDisplayed());
+        Assert.assertTrue(login.dashboard.isDisplayed());
+        System.out.println("pass");
     }
 
 

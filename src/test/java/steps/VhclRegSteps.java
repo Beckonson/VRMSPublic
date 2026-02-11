@@ -46,8 +46,6 @@ public class VhclRegSteps extends CommonMethods {
         //assert.assertEquals(actualError, expectedError);
 
 
-
-
     }
 
     @When("user makes payment")

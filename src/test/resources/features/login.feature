@@ -1,5 +1,5 @@
 Feature: login
-  @smoke
+  @smoke0
   Scenario: Valid login
     Given User navigate to VRSMS public portal
     When user enter valid email and password

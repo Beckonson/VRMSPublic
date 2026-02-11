@@ -6,11 +6,11 @@ import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features = "src/test/resources/features/",
+        features = "src/test/resources/features/login.feature",
         glue = "steps",
         dryRun = false,
         //dryRun = true,
-        tags = "@smoke3",
+        tags = "@smoke0",
         plugin = {"pretty","html:target/cucumber.html",}
 )
 
