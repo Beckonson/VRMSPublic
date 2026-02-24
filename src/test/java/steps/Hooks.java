@@ -6,6 +6,7 @@ import io.cucumber.java.Scenario;
 import utils.CommonMethods;
 
 public class Hooks extends CommonMethods {
+    @Before
     public void start(){
         StartBrowser();
     }
@@ -18,7 +19,7 @@ public class Hooks extends CommonMethods {
         //scenario class in cucumber, this class contains all the information about
         // the scenario you are executing
 
-        /*
+/*
         if(scenario.isFailed()) {
             pic = takeScreenshot("failed/"+scenario.getName());
         }else{
@@ -27,9 +28,9 @@ public class Hooks extends CommonMethods {
         //it will attach the screenshot in the report
         scenario.attach(pic,"image/png",scenario.getName());
 
-         */
+ */
 
 
-        //CloseBrowser();
+        CloseBrowser();
     }
 }

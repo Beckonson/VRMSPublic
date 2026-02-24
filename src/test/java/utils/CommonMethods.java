@@ -17,7 +17,7 @@ import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 
-public class CommonMethods {
+public class CommonMethods extends PageInitializer{
     public static WebDriver driver;
 
     public void StartBrowser() {
@@ -41,7 +41,7 @@ public class CommonMethods {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
         driver.get(ConfigReader.read("url"));
         //this ,method will call all the objects
-        //initializePageObjects();
+        initializePageObjects();
     }
 
     public void CloseBrowser() {
